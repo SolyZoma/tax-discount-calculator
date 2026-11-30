@@ -25,40 +25,39 @@ body.dark-mode {
     margin: 0;
     padding: 0;
     font-family: system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    background-color: var(--bg-page);
+    background-color: var(--bg-calc);
     color: var(--text-main);
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 16px;
+    align-items: stretch;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .calculator {
     background-color: var(--bg-calc);
     width: 100%;
-    max-width: 360px;
-    padding: 20px;
-    border-radius: 32px;
-    border: 1px solid var(--border-calc);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    min-height: 100dvh;
+    padding: 18px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background-color 0.2s ease;
 }
 
 .top-bar {
     display: flex;
     justify-content: flex-start;
-    margin-bottom: 6px;
 }
 
 .theme-toggle {
     aspect-ratio: auto;
     border-radius: 20px;
-    padding: 6px 14px;
+    padding: 7px 14px;
     font-size: 0.85rem;
     font-weight: 600;
     background-color: var(--btn-top);
@@ -66,26 +65,27 @@ body {
 }
 
 .display {
-    min-height: 130px;
+    flex: 1;
+    min-height: 140px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-end;
-    padding: 10px 8px 20px;
+    padding: 12px 6px 22px;
     word-break: break-all;
 }
 
 .expression {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
     font-weight: 500;
     color: var(--text-main);
-    min-height: 44px;
+    min-height: 48px;
 }
 
 .result {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     color: var(--text-sub);
-    margin-top: 6px;
+    margin-top: 8px;
 }
 
 .buttons {
@@ -96,9 +96,10 @@ body {
 
 button {
     aspect-ratio: 1 / 1;
+    width: 100%;
     border: none;
     border-radius: 50%;
-    font-size: 1.6rem;
+    font-size: 1.75rem;
     font-weight: 400;
     background-color: var(--btn-num);
     color: var(--text-main);
@@ -119,11 +120,30 @@ button:active {
 .btn-op {
     background-color: var(--btn-top);
     color: var(--accent);
-    font-size: 1.9rem;
+    font-size: 2rem;
 }
 
 .btn-equal {
     background-color: var(--accent);
     color: #ffffff;
-    font-size: 1.9rem;
+    font-size: 2rem;
+}
+
+/* على شاشات الكمبيوتر الكبيرة تفضل بشكل كارت أنيق في النص */
+@media (min-width: 600px) {
+    body {
+        background-color: var(--bg-page);
+        align-items: center;
+        padding: 20px;
+    }
+
+    .calculator {
+        width: 100%;
+        max-width: 380px;
+        min-height: auto;
+        padding: 22px;
+        border-radius: 32px;
+        border: 1px solid var(--border-calc);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
 }
